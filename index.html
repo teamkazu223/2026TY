@@ -1758,10 +1758,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           <label for="rate-input">匯率(CNY→TWD):</label>
           <input type="number" id="rate-input" class="rate-input" step="0.0001" min="0.01" value="4.9386">
         </div>
-        <button type="button" id="btn-open-import" class="btn btn-primary">
+        <button type="button" id="btn-open-import" class="btn btn-primary" style="display:none;">
           <span>📥</span> 匯入 / 更新 Excel 資料
         </button>
-        <button type="button" id="btn-export-html" class="btn btn-sky">
+        <button type="button" id="btn-export-html" class="btn btn-sky" style="display:none;">
           <span>💾</span> 下載獨立 HTML
         </button>
       </div>
@@ -4203,7 +4203,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
         });
 
         // Export standalone HTML
-        document.getElementById('btn-export-html').addEventListener('click', downloadStandaloneHtml);
+       //document.getElementById('btn-export-html').addEventListener('click', downloadStandaloneHtml);
 
         // Search & Sort
         document.getElementById('search-input').addEventListener('input', (e) => {
@@ -4245,7 +4245,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
           modal.classList.remove('open');
         };
 
-        document.getElementById('btn-open-import').addEventListener('click', openModal);
+       // document.getElementById('btn-open-import').addEventListener('click', openModal);
         document.getElementById('btn-close-modal').addEventListener('click', closeModal);
         document.getElementById('btn-cancel-import').addEventListener('click', closeModal);
         modal.addEventListener('click', (e) => {
