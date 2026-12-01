@@ -1972,7 +1972,7 @@
 
       function getZoneGridConfig(zoneId) {
         if (zoneId === 'A') {
-          // Floor A: 15 rows, left stepped (rows 1-5: 21 seats, 6-7: 22 seats, 8-15: 23 seats), right edge flush with thrust stage
+          // Floor A: 15 rows, right edge flush with thrust stage -> 1 starts on RIGHT (right-to-left)
           const rows = [];
           for (let r = 1; r <= 15; r++) {
             const count = r <= 5 ? 21 : r <= 7 ? 22 : 23;
@@ -1980,75 +1980,85 @@
             rows.push({ rowNum: r, segments: [{ offset, count }] });
           }
           return {
+            dir: 'rtl',
+            dirHint: '◀ 編號方向：1號在右側 (緊貼延伸舞台)，由右往左遞增',
             koreanTitle: '현재 보고 계신 구역은 Floor 층 A 구역입니다.',
-            zhTitle: 'Floor 平面 A 區 (右側緊貼延伸舞台)',
+            zhTitle: 'Floor 平面 A 區 (1號在右側靠延伸舞台)',
             totalCols: 23,
             rows
           };
         }
 
         if (zoneId === 'B') {
-          // Floor B: 15 rows, mirror of A (left edge flush with thrust stage, right stepped)
+          // Floor B: 15 rows, left edge flush with thrust stage -> 1 starts on LEFT (left-to-right)
           const rows = [];
           for (let r = 1; r <= 15; r++) {
             const count = r <= 5 ? 21 : r <= 7 ? 22 : 23;
             rows.push({ rowNum: r, segments: [{ offset: 0, count }] });
           }
           return {
+            dir: 'ltr',
+            dirHint: '編號方向：1號在左側 (緊貼延伸舞台)，由左往右遞增 ▶',
             koreanTitle: '현재 보고 계신 구역은 Floor 층 B 구역입니다.',
-            zhTitle: 'Floor 平面 B 區 (左側緊貼延伸舞台)',
+            zhTitle: 'Floor 平面 B 區 (1號在左側靠延伸舞台)',
             totalCols: 23,
             rows
           };
         }
 
         if (zoneId === 'C') {
-          // Floor C: 17 rows, diagonal staircase cutout on left, flush right aisle
+          // Floor C: 17 rows, right edge flush with center/D aisle -> 1 starts on RIGHT (right-to-left)
           const counts = [23, 23, 22, 22, 21, 20, 19, 19, 18, 16, 15, 13, 12, 10, 8, 5, 2];
           const rows = counts.map((count, idx) => ({
             rowNum: idx + 1,
             segments: [{ offset: 23 - count, count }]
           }));
           return {
+            dir: 'rtl',
+            dirHint: '◀ 編號方向：1號在右側 (靠中央/舞台側)，由右往左遞增',
             koreanTitle: '현재 보고 계신 구역은 Floor 층 C 구역입니다.',
-            zhTitle: 'Floor 平面 C 區 (左側弧形階梯縮減)',
+            zhTitle: 'Floor 平面 C 區 (1號在右側靠中央側)',
             totalCols: 23,
             rows
           };
         }
 
         if (zoneId === 'D') {
-          // Floor D: 19 rows (1-18 have 22 seats, row 19 has 14 centered seats)
+          // Floor D: 19 rows (1-18 have 22 seats, row 19 has 14 centered seats), left-to-right
           const rows = [];
           for (let r = 1; r <= 18; r++) {
             rows.push({ rowNum: r, segments: [{ offset: 0, count: 22 }] });
           }
           rows.push({ rowNum: 19, segments: [{ offset: 4, count: 14 }] });
           return {
+            dir: 'ltr',
+            dirHint: '編號方向：前排1排最靠延伸舞台，每排由左往右 1→22 號 ▶',
             koreanTitle: '현재 보고 계신 구역은 Floor 층 D 구역입니다.',
-            zhTitle: 'Floor 平面 D 區 (中央正面區域)',
+            zhTitle: 'Floor 平面 D 區 (正面中央區域)',
             totalCols: 22,
             rows
           };
         }
 
         if (zoneId === 'E') {
-          // Floor E: 17 rows, mirror of C (flush left aisle, diagonal staircase cutout on right)
+          // Floor E: 17 rows, left edge flush with center/D aisle -> 1 starts on LEFT (left-to-right)
           const counts = [23, 23, 22, 22, 21, 20, 19, 19, 18, 16, 15, 13, 12, 10, 8, 5, 2];
           const rows = counts.map((count, idx) => ({
             rowNum: idx + 1,
             segments: [{ offset: 0, count }]
           }));
           return {
+            dir: 'ltr',
+            dirHint: '編號方向：1號在左側 (靠中央/舞台側)，由左往右遞增 ▶',
             koreanTitle: '현재 보고 계신 구역은 Floor 층 E 구역입니다.',
-            zhTitle: 'Floor 平面 E 區 (右側弧形階梯縮減)',
+            zhTitle: 'Floor 平面 E 區 (1號在左側靠中央側)',
             totalCols: 23,
             rows
           };
         }
 
         // 1F Stand Sections: 5, 6, 7, 8, 9, 10, 11
-        // Left block + center aisle (1.2 cols) + Right block, plus horizontal cross-aisle after Row 11
+        // Looking at the seating map, seat 1 starts from the FAR RIGHT and counts RIGHT-TO-LEFT!
         const isSec8 = zoneId === '8';
         const maxRow = isSec8 ? 20 : 21;
         const rows = [];
@@ -2087,8 +2097,10 @@
         });
 
         return {
+          dir: 'rtl',
+          dirHint: '◀ 看台編號方向：照片最右側為 1 號，由右往左遞增',
           koreanTitle: `현재 보고 계신 구역은 1 층 ${zoneId} 구역입니다.`,
-          zhTitle: `1 樓 ${zoneId} 區 (第11排後為橫向走道，中央為直向走道)`,
+          zhTitle: `1 樓 ${zoneId} 區 (由右往左 1 號起算)`,
           totalCols: 21.2,
           rows
         };
@@ -2120,9 +2132,31 @@
 
       function extractSeatXRange(seatText, noteText) {
         const s = `${seatText || ''} ${noteText || ''}`;
-        if (/\b2X\b|\b2n\b/i.test(s)) return { min: 20, max: 23 };
-        if (/\b1X\b|\b1n\b/i.test(s)) return { min: 10, max: 19 };
-        if (/\bX\b|\bn\b/i.test(s)) return { min: 1, max: 9 };
+        const subMatch = s.match(/\(?\s*([0-9])\s*[-~]\s*([0-9])\s*\)?/);
+        const subLow = subMatch ? parseInt(subMatch[1], 10) : null;
+        const subHigh = subMatch ? parseInt(subMatch[2], 10) : null;
+
+        if (/\b2X\b|\b2n\b/i.test(s)) {
+          return {
+            min: subLow !== null ? 20 + subLow : 20,
+            max: subHigh !== null ? 20 + subHigh : 23
+          };
+        }
+        if (/\b1X\b|\b1n\b/i.test(s)) {
+          return {
+            min: subLow !== null ? 10 + subLow : 10,
+            max: subHigh !== null ? 10 + subHigh : 19
+          };
+        }
+        if (/\bX\b|\bn\b/i.test(s)) {
+          if (/X\s*≤\s*2/i.test(s)) return { min: 1, max: 2 };
+          const withinMatch = s.match(/([1-9])\s*以?內/);
+          if (withinMatch) return { min: 1, max: parseInt(withinMatch[1], 10) };
+          return {
+            min: subLow !== null ? Math.max(1, subLow) : 1,
+            max: subHigh !== null ? subHigh : 9
+          };
+        }
         return null;
       }
 
@@ -2393,13 +2427,13 @@
         const aisleExtraGap = 15;
         const leftMargin = 54;
         const rightMargin = 62;
-        const headerHeight = 68;
+        const headerHeight = 86;
 
         const gridPixelWidth = cfg.totalCols * stepX;
         const svgWidth = Math.max(460, Math.round(leftMargin + gridPixelWidth + rightMargin));
 
         // Calculate row Y coordinates
-        let currentY = headerHeight + 10;
+        let currentY = headerHeight + 8;
         const positionedRows = cfg.rows.map((r) => {
           if (r.aisleBefore) currentY += aisleExtraGap;
           const y = currentY;
@@ -2438,16 +2472,16 @@
         const stageBarX = (svgWidth - stageBarWidth) / 2;
         svg.appendChild(createSvgEl('rect', {
           x: stageBarX,
-          y: 9,
+          y: 8,
           width: stageBarWidth,
-          height: 28,
+          height: 26,
           rx: 3,
           fill: '#94a3b8'
         }));
 
         const stageText = createSvgEl('text', {
           x: svgWidth / 2,
-          y: 23,
+          y: 21,
           fill: '#ffffff',
           'font-size': '12.5',
           'font-weight': '800',
@@ -2459,15 +2493,37 @@
 
         const subText = createSvgEl('text', {
           x: svgWidth / 2,
-          y: 52,
+          y: 48,
           fill: '#334155',
-          'font-size': '11.5',
+          'font-size': '11.2',
           'font-weight': '700',
           'text-anchor': 'middle',
           'dominant-baseline': 'central'
         });
         subText.textContent = `${cfg.koreanTitle}  (${cfg.zhTitle})`;
         svg.appendChild(subText);
+
+        // Seat Numbering Direction Indicator Pill
+        const dirPillW = Math.min(svgWidth - 48, 360);
+        svg.appendChild(createSvgEl('rect', {
+          x: (svgWidth - dirPillW) / 2,
+          y: 61,
+          width: dirPillW,
+          height: 18,
+          rx: 9,
+          fill: '#cbd5e1'
+        }));
+        const dirText = createSvgEl('text', {
+          x: svgWidth / 2,
+          y: 70,
+          fill: '#0f172a',
+          'font-size': '10.2',
+          'font-weight': '800',
+          'text-anchor': 'middle',
+          'dominant-baseline': 'central'
+        });
+        dirText.textContent = cfg.dirHint;
+        svg.appendChild(dirText);
 
         // Render Rows & Seat Squares
         positionedRows.forEach((rowObj) => {
@@ -2516,11 +2572,17 @@
             });
           }
 
-          // Seat Squares across segments
-          let seatOrdinal = 0;
+          // Seat Squares across segments (respecting cfg.dir: 'rtl' vs 'ltr')
+          const rowTotalSeats = rowObj.segments.reduce((acc, s) => acc + s.count, 0);
+          let leftToRightIdx = 0;
+
           rowObj.segments.forEach((seg) => {
             for (let c = 0; c < seg.count; c++) {
-              seatOrdinal += 1;
+              const seatOrdinal = cfg.dir === 'rtl'
+                ? (rowTotalSeats - leftToRightIdx)
+                : (leftToRightIdx + 1);
+              leftToRightIdx += 1;
+
               const sx = leftMargin + (seg.offset + c) * stepX;
 
               let fillColor = '#cbd5e1';
@@ -2536,19 +2598,21 @@
                 strokeColor = '#b45309';
               }
 
-              // If a specific ticket is highlighted, spotlight its approximate X seat range!
+              // If a specific ticket is highlighted, spotlight its exact X seat range!
+              let isSpotlitSeat = false;
               if (isTicketRow) {
                 const xb = highlightedTicket.xBounds;
                 if (xb && seatOrdinal >= xb.min && seatOrdinal <= xb.max) {
                   fillColor = '#f59e0b';
                   strokeColor = '#92400e';
+                  isSpotlitSeat = true;
                 } else if (!xb) {
                   fillColor = '#fbbf24';
                   strokeColor = '#b45309';
                 }
               }
 
-              rowG.appendChild(createSvgEl('rect', {
+              const seatRect = createSvgEl('rect', {
                 x: sx.toFixed(1),
                 y: rowObj.y.toFixed(1),
                 width: cellSize,
@@ -2557,15 +2621,30 @@
                 fill: fillColor,
                 stroke: strokeColor,
                 'stroke-width': strokeColor === 'none' ? '0' : '0.9'
-              }));
+              });
 
-              if (isLarge && rNum !== null && (seatOrdinal === 1 || seatOrdinal % 5 === 0)) {
+              const titleEl = createSvgEl('title');
+              titleEl.textContent = rNum !== null
+                ? `${zoneId}區 ${rNum}排 第 ${seatOrdinal} 號 (共${rowTotalSeats}號)`
+                : `${zoneId}區 最後排 第 ${seatOrdinal} 號`;
+              seatRect.appendChild(titleEl);
+              rowG.appendChild(seatRect);
+
+              // Show seat numbers on key milestones (1, 5, 10, 15, 20, or every seat in large mode)
+              const showNum = rNum !== null && (
+                isLarge ||
+                seatOrdinal === 1 ||
+                seatOrdinal === rowTotalSeats ||
+                seatOrdinal % 5 === 0
+              );
+
+              if (showNum) {
                 const numTxt = createSvgEl('text', {
                   x: (sx + cellSize / 2).toFixed(1),
                   y: (rowObj.y + cellSize / 2).toFixed(1),
-                  fill: '#1e293b',
-                  'font-size': '7.5',
-                  'font-weight': '700',
+                  fill: isSpotlitSeat ? '#ffffff' : seatOrdinal === 1 ? '#0f172a' : '#334155',
+                  'font-size': isLarge ? '7.5' : '7',
+                  'font-weight': seatOrdinal === 1 || isSpotlitSeat ? '900' : '700',
                   'text-anchor': 'middle',
                   'dominant-baseline': 'central',
                   'pointer-events': 'none'
