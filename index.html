@@ -1118,7 +1118,7 @@
         <div class="brand-badge">FLY</div>
         <div class="brand-titles">
           <h1>金太妍首爾演唱會 互動式座位圖與605筆票務比價系統</h1>
-          <p>TAEYEON CONCERT - F.L.Y. in Seoul · 605 筆完整總表 ＋ 12 區 Melon Ticket 詳細座位排數圖</p>
+          <p>TY 2027 F.L.Y. in Seoul · 605 筆完整總表 ＋ 分區詳細座位排數圖 (SN0003 / SN0004)</p>
         </div>
       </div>
 
@@ -1965,14 +1965,15 @@
       ];
 
       /* ========================================================================
-         2. Melon Ticket Exact 12-Zone Seat Grid Definitions (Vector Precision)
-         Matches uploaded A_2.jpg, B.jpg, C.png, D.jpg, E.jpg, 5_2.png..11_2.png
+         2. Melon Ticket Exact Zone Seat Grid Definitions (TY 2027 F.L.Y)
+         - SN0004 (右到左 1~~2X): A, C, 以及所有看台區 (1~15, 24~43 含 25區、42區)
+         - SN0003 (左到右 1~~2X): B, D, E
          ======================================================================== */
-      const DETAIL_ZONES = ['A', 'B', 'C', 'D', 'E', '5', '6', '7', '8', '9', '10', '11'];
+      const DETAIL_ZONES = ['A', 'B', 'C', 'D', 'E', '5', '6', '7', '8', '9', '10', '11', '25', '42'];
 
       function getZoneGridConfig(zoneId) {
         if (zoneId === 'A') {
-          // Floor A: 15 rows, right edge flush with thrust stage -> 1 starts on RIGHT (right-to-left)
+          // Floor A: 右到左 1~~2X (SN0004)
           const rows = [];
           for (let r = 1; r <= 15; r++) {
             const count = r <= 5 ? 21 : r <= 7 ? 22 : 23;
@@ -1981,16 +1982,16 @@
           }
           return {
             dir: 'rtl',
-            dirHint: '◀ 編號方向：1號在右側 (緊貼延伸舞台)，由右往左遞增',
+            dirHint: '◀ 編號方向：右 → 左 (1~~2X) · SN0004',
             koreanTitle: '현재 보고 계신 구역은 Floor 층 A 구역입니다.',
-            zhTitle: 'Floor 平面 A 區 (1號在右側靠延伸舞台)',
+            zhTitle: 'Floor 平面 A 區 · 右到左 1~~2X (SN0004)',
             totalCols: 23,
             rows
           };
         }
 
         if (zoneId === 'B') {
-          // Floor B: 15 rows, left edge flush with thrust stage -> 1 starts on LEFT (left-to-right)
+          // Floor B: 左到右 1~~2X (SN0003)
           const rows = [];
           for (let r = 1; r <= 15; r++) {
             const count = r <= 5 ? 21 : r <= 7 ? 22 : 23;
@@ -1998,16 +1999,16 @@
           }
           return {
             dir: 'ltr',
-            dirHint: '編號方向：1號在左側 (緊貼延伸舞台)，由左往右遞增 ▶',
+            dirHint: '編號方向：左 → 右 (1~~2X) · SN0003 ▶',
             koreanTitle: '현재 보고 계신 구역은 Floor 층 B 구역입니다.',
-            zhTitle: 'Floor 平面 B 區 (1號在左側靠延伸舞台)',
+            zhTitle: 'Floor 平面 B 區 · 左到右 1~~2X (SN0003)',
             totalCols: 23,
             rows
           };
         }
 
         if (zoneId === 'C') {
-          // Floor C: 17 rows, right edge flush with center/D aisle -> 1 starts on RIGHT (right-to-left)
+          // Floor C: 右到左 1~~2X (SN0004)
           const counts = [23, 23, 22, 22, 21, 20, 19, 19, 18, 16, 15, 13, 12, 10, 8, 5, 2];
           const rows = counts.map((count, idx) => ({
             rowNum: idx + 1,
@@ -2015,16 +2016,16 @@
           }));
           return {
             dir: 'rtl',
-            dirHint: '◀ 編號方向：1號在右側 (靠中央/舞台側)，由右往左遞增',
+            dirHint: '◀ 編號方向：右 → 左 (1~~2X) · SN0004',
             koreanTitle: '현재 보고 계신 구역은 Floor 층 C 구역입니다.',
-            zhTitle: 'Floor 平面 C 區 (1號在右側靠中央側)',
+            zhTitle: 'Floor 平面 C 區 · 右到左 1~~2X (SN0004)',
             totalCols: 23,
             rows
           };
         }
 
         if (zoneId === 'D') {
-          // Floor D: 19 rows (1-18 have 22 seats, row 19 has 14 centered seats), left-to-right
+          // Floor D: 左到右 1~~2X (SN0003)
           const rows = [];
           for (let r = 1; r <= 18; r++) {
             rows.push({ rowNum: r, segments: [{ offset: 0, count: 22 }] });
@@ -2032,16 +2033,16 @@
           rows.push({ rowNum: 19, segments: [{ offset: 4, count: 14 }] });
           return {
             dir: 'ltr',
-            dirHint: '編號方向：前排1排最靠延伸舞台，每排由左往右 1→22 號 ▶',
+            dirHint: '編號方向：左 → 右 (1~~2X) · SN0003 ▶',
             koreanTitle: '현재 보고 계신 구역은 Floor 층 D 구역입니다.',
-            zhTitle: 'Floor 平面 D 區 (正面中央區域)',
+            zhTitle: 'Floor 平面 D 區 · 左到右 1~~2X (SN0003)',
             totalCols: 22,
             rows
           };
         }
 
         if (zoneId === 'E') {
-          // Floor E: 17 rows, left edge flush with center/D aisle -> 1 starts on LEFT (left-to-right)
+          // Floor E: 左到右 1~~2X (SN0003)
           const counts = [23, 23, 22, 22, 21, 20, 19, 19, 18, 16, 15, 13, 12, 10, 8, 5, 2];
           const rows = counts.map((count, idx) => ({
             rowNum: idx + 1,
@@ -2049,16 +2050,47 @@
           }));
           return {
             dir: 'ltr',
-            dirHint: '編號方向：1號在左側 (靠中央/舞台側)，由左往右遞增 ▶',
+            dirHint: '編號方向：左 → 右 (1~~2X) · SN0003 ▶',
             koreanTitle: '현재 보고 계신 구역은 Floor 층 E 구역입니다.',
-            zhTitle: 'Floor 平面 E 區 (1號在左側靠中央側)',
+            zhTitle: 'Floor 平面 E 區 · 左到右 1~~2X (SN0003)',
             totalCols: 23,
             rows
           };
         }
 
-        // 1F Stand Sections: 5, 6, 7, 8, 9, 10, 11
-        // Looking at the seating map, seat 1 starts from the FAR RIGHT and counts RIGHT-TO-LEFT!
+        const secNum = parseInt(zoneId, 10);
+
+        // 2F Stand Sections (24 ~ 43, including 25區 & 42區): 右到左 1~~2X (SN0004)
+        if (secNum >= 24 && secNum <= 43) {
+          const rows = [];
+          for (let r = 1; r <= 15; r++) {
+            let sideCount = 10;
+            if (r >= 4 && r <= 9) sideCount = 11;
+            else if (r >= 10) sideCount = 12;
+
+            const leftOffset = 12 - sideCount;
+            const rightOffset = 13.2;
+            rows.push({
+              rowNum: r,
+              aisleBefore: r === 8,
+              segments: [
+                { offset: leftOffset, count: sideCount },
+                { offset: rightOffset, count: sideCount }
+              ]
+            });
+          }
+          const isObs = [24, 25, 42, 43].includes(secNum);
+          return {
+            dir: 'rtl',
+            dirHint: '◀ 2樓看台方向：右 → 左 (1~~2X) · SN0004',
+            koreanTitle: `현재 보고 계신 구역은 2 층 ${zoneId} 구역입니다.`,
+            zhTitle: `2 樓 ${zoneId} 區${isObs ? ' [視線不良]' : ''} · 右到左 1~~2X (SN0004)`,
+            totalCols: 25.2,
+            rows
+          };
+        }
+
+        // 1F Stand Sections (1 ~ 15, including 5~11): 右到左 1~~2X (SN0004)
         const isSec8 = zoneId === '8';
         const maxRow = isSec8 ? 20 : 21;
         const rows = [];
@@ -2082,7 +2114,7 @@
           });
         }
 
-        // Bottom back row with vomitory/entrance cutouts (matches 5_2.png..11_2.png)
+        // Bottom back row with vomitory/entrance cutouts
         rows.push({
           rowNum: null,
           label: '',
@@ -2096,11 +2128,12 @@
           ]
         });
 
+        const isObs1F = secNum === 1 || secNum === 15;
         return {
           dir: 'rtl',
-          dirHint: '◀ 看台編號方向：照片最右側為 1 號，由右往左遞增',
+          dirHint: '◀ 1樓看台方向：右 → 左 (1~~2X) · SN0004',
           koreanTitle: `현재 보고 계신 구역은 1 층 ${zoneId} 구역입니다.`,
-          zhTitle: `1 樓 ${zoneId} 區 (由右往左 1 號起算)`,
+          zhTitle: `1 樓 ${zoneId} 區${isObs1F ? ' [視線不良]' : ''} · 右到左 1~~2X (SN0004)`,
           totalCols: 21.2,
           rows
         };
@@ -2391,7 +2424,7 @@
             state.selectedZone = null;
           } else {
             state.selectedZone = secId;
-            if (DETAIL_ZONES.includes(secId)) {
+            if (secId !== 'WC') {
               state.detailZone = secId;
             }
           }
@@ -2782,10 +2815,14 @@
         const zoneIgnoredTickets = getFilteredTickets({ ignoreZone: true, ignoreRow: true });
         const zoneHasMap = new Set(zoneIgnoredTickets.map((t) => t.zone));
 
-        // Render tabs for all 12 zones
+        // Render tabs for quick zones + currently selected stand zone if outside default list
         const tabsEl = document.getElementById('detail-zone-tabs');
         tabsEl.innerHTML = '';
-        DETAIL_ZONES.forEach((z) => {
+        const tabZones = DETAIL_ZONES.includes(state.detailZone)
+          ? DETAIL_ZONES
+          : [...DETAIL_ZONES, state.detailZone];
+
+        tabZones.forEach((z) => {
           const btn = document.createElement('button');
           btn.type = 'button';
           const hasData = zoneHasMap.has(z);
@@ -3177,7 +3214,7 @@
           if (!ticket) return;
 
           state.highlightedTicketIdx = idx;
-          if (DETAIL_ZONES.includes(ticket.zone)) {
+          if (ticket.zone && ticket.zone !== 'WC') {
             state.detailZone = ticket.zone;
           }
           renderDetailZoneMap();
